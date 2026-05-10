@@ -6,6 +6,10 @@
   "author": "CDACC Learning Plan AI",
   "license": "MIT",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/techmasta/cdacc-learning-plan-ai"
+  },
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win --x64",
@@ -18,14 +22,18 @@
     "directories": {
       "output": "release"
     },
+    "publish": {
+      "provider": "github",
+      "owner": "techmasta",
+      "repo": "cdacc-learning-plan-ai"
+    },
     "win": {
       "target": [
         {
           "target": "nsis",
           "arch": ["x64"]
         }
-      ],
-      "icon": "assets/icon.ico"
+      ]
     },
     "nsis": {
       "oneClick": false,
@@ -35,17 +43,15 @@
       "shortcutName": "CDACC Learning Plan AI"
     },
     "mac": {
-      "target": "dmg",
-      "icon": "assets/icon.icns"
+      "target": "dmg"
     },
     "linux": {
-      "target": "AppImage",
-      "icon": "assets/icon.png"
+      "target": "AppImage"
     },
     "files": [
       "main.js",
       "preload.js",
-      "assets/**"
+      "offline.html"
     ]
   },
   "dependencies": {
